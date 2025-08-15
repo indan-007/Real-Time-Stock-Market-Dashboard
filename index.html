@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Stock Market Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="container mx-auto p-4">
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-center text-cyan-400">Stock Market Dashboard</h1>
+        </header>
+
+        <!-- Search Section -->
+        <section id="search-section" class="mb-8">
+            <div class="max-w-md mx-auto">
+                <div class="relative">
+                    <input type="text" id="stock-search-input" placeholder="Search for a stock symbol (e.g., AAPL)" class="w-full bg-gray-800 border-2 border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-cyan-500 transition duration-300">
+                    <button id="search-button" class="absolute inset-y-0 right-0 px-4 bg-cyan-500 text-gray-900 font-bold rounded-r-lg hover:bg-cyan-600 transition duration-300">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Stock Details Section -->
+            <div id="stock-details-section" class="lg:col-span-2 bg-gray-800 p-6 rounded-lg shadow-lg">
+                <div id="stock-info" class="flex justify-between items-center mb-4">
+                    <div>
+                        <h2 id="stock-name" class="text-3xl font-bold">Search for a stock to get started</h2>
+                        <p id="stock-symbol" class="text-gray-400"></p>
+                    </div>
+                    <div>
+                        <p id="stock-price" class="text-4xl font-bold"></p>
+                        <p id="stock-change" class="text-lg text-right"></p>
+                    </div>
+                </div>
+                <div id="chart-container" class="h-96">
+                    <canvas id="stock-chart"></canvas>
+                </div>
+                <div class="text-center mt-4">
+                     <button id="add-to-watchlist-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 hidden">Add to Watchlist</button>
+                </div>
+            </div>
+
+            <!-- Watchlist Section -->
+            <aside id="watchlist-section" class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-gray-700 pb-2">My Watchlist</h2>
+                <div id="watchlist-items" class="space-y-4">
+                    <!-- Watchlist items will be injected here by JavaScript -->
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
